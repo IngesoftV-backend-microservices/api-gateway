@@ -61,6 +61,18 @@ spring:
         uri: lb://PROXY-CLIENT
         predicates:
         - Path=/app/**
+      - id: EUREKA-SERVER
+        uri: http://service-discovery:8761
+        predicates:
+        - Path=/eureka/**
+        filters:
+        - RewritePath=/eureka(?<segment>/?.*), $\{segment}
+      - id: ZIPKIN-SERVER
+        uri: http://zipkin:9411
+        predicates:
+        - Path=/zipkin/**
+        filters:
+        - RewritePath=/zipkin(?<segment>/?.*), $\{segment}
 
 resilience4j:
   circuitbreaker:
